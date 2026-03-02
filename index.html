@@ -1,172 +1,190 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
-<meta charset="UTF-8">
-<title>Sorteador Mágico Encantado</title>
+    <meta charset="UTF-8">
+    <title>Sorteador Mágico Encantado</title>
 
-<style>
-body {
-    margin: 0;
-    font-family: 'Comic Sans MS', cursive;
-    background: linear-gradient(135deg, #a18cd1, #fbc2eb, #fad0c4);
-    text-align: center;
-}
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Comic Sans MS', cursive;
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb, #fad0c4);
+            text-align: center;
+        }
 
-h1 {
-    color: white;
-    font-size: 42px;
-    margin-top: 20px;
-    text-shadow: 3px 3px 6px #ff69b4;
-}
+        h1 {
+            color: white;
+            font-size: 42px;
+            margin-top: 20px;
+            text-shadow: 3px 3px 6px #ff69b4;
+        }
 
-.container {
-    background: white;
-    width: 85%;
-    max-width: 750px;
-    margin: 20px auto;
-    padding: 25px;
-    border-radius: 30px;
-    box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
-}
+        .container {
+            background: white;
+            width: 85%;
+            max-width: 750px;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+        }
 
-button {
-    background-color: #ff69b4;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    font-size: 18px;
-    border-radius: 20px;
-    cursor: pointer;
-    margin: 8px;
-    transition: 0.3s;
-}
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin: 8px;
+            transition: 0.3s;
+        }
 
-button:hover {
-    background-color: #ff1493;
-    transform: scale(1.05);
-}
+        button:hover {
+            background-color: #ff1493;
+            transform: scale(1.05);
+        }
 
-#imageDisplay img {
-    max-width: 100%;
-    max-height: 400px;
-    border-radius: 25px;
-    margin-top: 20px;
-    animation: aparecer 0.5s ease-in-out;
-}
+        #imageDisplay img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 25px;
+            margin-top: 20px;
+            animation: aparecer 0.5s ease-in-out;
+        }
 
-@keyframes aparecer {
-    from { opacity: 0; transform: scale(0.7); }
-    to { opacity: 1; transform: scale(1); }
-}
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: scale(0.7);
+            }
 
-#contador {
-    font-size: 60px;
-    color: #ff1493;
-    font-weight: bold;
-}
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
 
-#escrita {
-    margin-top: 20px;
-    display: none;
-}
+        #contador {
+            font-size: 60px;
+            color: #ff1493;
+            font-weight: bold;
+        }
 
-#escrita input {
-    padding: 10px;
-    font-size: 20px;
-    border-radius: 15px;
-    border: 2px solid #ff69b4;
-    width: 80%;
-}
-</style>
+        #escrita {
+            margin-top: 20px;
+            display: none;
+        }
+
+        #escrita input {
+            padding: 10px;
+            font-size: 20px;
+            border-radius: 15px;
+            border: 2px solid #ff69b4;
+            width: 80%;
+        }
+    </style>
 </head>
 
 <body>
 
-<h1>🎡 Sorteador Mágico 🎉</h1>
+    <h1>🎡 Sorteador Mágico 🎉</h1>
 
-<div class="container">
+    <div class="container">
 
-    <p><strong>Carregue até 20 imagens:</strong></p>
-    <input type="file" id="imageInput" accept="image/*" multiple>
+        <p><strong>Quer adicionar imagens extras? (Opcional):</strong></p>
+        <input type="file" id="imageInput" accept="image/*" multiple>
+        <p><small>O sorteador já foi carregado com as 21 imagens do projeto.</small></p>
 
-    <br>
+        <br>
 
-    <button onclick="sortear()">🎲 Sortear</button>
-    <button onclick="resetar()">🔄 Reiniciar</button>
+        <button onclick="sortear()">🎲 Sortear</button>
+        <button onclick="resetar()">🔄 Reiniciar</button>
 
-    <div id="contador"></div>
-    <div id="imageDisplay"></div>
+        <div id="contador"></div>
+        <div id="imageDisplay"></div>
 
-    <div id="escrita">
-        <p><strong>✏️ Escreva o nome da imagem:</strong></p>
-        <input type="text" placeholder="Digite aqui...">
+        <div id="escrita">
+            <p><strong>✏️ Escreva o nome da imagem:</strong></p>
+            <input type="text" placeholder="Digite aqui...">
+        </div>
+
     </div>
 
-</div>
+    <script>
+        // Imagens que já estão no projeto
+        const imagensIniciais = [
+            "abacaxi.jpg", "abajur.jpg", "abelha.jpg", "anel.jpg", "aviao.jpg",
+            "elefante.jpg", "escova.jpg", "esmalte.jpg", "espelho.jpg", "estrela.jpg",
+            "igreja.jpg", "iguana.jpg", "iogurte.jpg", "oculos.png", "onibus.jpg",
+            "ovelha.jpg", "ovos.jpg", "unha.jpg", "urso.jpg", "urubu.jpg", "uva.jpg"
+        ];
 
-<script>
-let imagens = [];
-let imagensRestantes = [];
-const audio = new Audio("https://www.soundjay.com/misc/sounds/drum-roll-1.mp3");
+        // Inicia as listas de imagens atuais e restantes com as iniciais do projeto
+        let imagens = [...imagensIniciais];
+        let imagensRestantes = [...imagensIniciais];
+        const audio = new Audio("https://www.soundjay.com/misc/sounds/drum-roll-1.mp3");
 
-document.getElementById("imageInput").addEventListener("change", function(event) {
-    imagens = [];
-    const files = event.target.files;
+        document.getElementById("imageInput").addEventListener("change", function (event) {
+            const files = event.target.files;
 
-    if (files.length > 20) {
-        alert("Máximo de 20 imagens!");
-        return;
-    }
+            if (imagens.length + files.length > 40) { //Aumentamos o teto por conta das pré-adicionadas
+                alert("Máximo de 40 imagens no total!");
+                return;
+            }
 
-    for (let i = 0; i < files.length; i++) {
-        imagens.push(URL.createObjectURL(files[i]));
-    }
+            for (let i = 0; i < files.length; i++) {
+                imagens.push(URL.createObjectURL(files[i]));
+            }
 
-    imagensRestantes = [...imagens];
-    alert("Imagens carregadas com sucesso!");
-});
+            imagensRestantes = [...imagens];
+            alert("Imagens adicionadas com sucesso! (" + imagens.length + " imagens no total)");
+        });
 
-function sortear() {
-    if (imagensRestantes.length === 0) {
-        alert("Todas as imagens já foram sorteadas! Clique em Reiniciar.");
-        return;
-    }
+        function sortear() {
+            if (imagensRestantes.length === 0) {
+                alert("Todas as imagens já foram sorteadas! Clique em Reiniciar.");
+                return;
+            }
 
-    document.getElementById("imageDisplay").innerHTML = "";
-    document.getElementById("escrita").style.display = "none";
+            document.getElementById("imageDisplay").innerHTML = "";
+            document.getElementById("escrita").style.display = "none";
 
-    let contador = 3;
-    const contadorDiv = document.getElementById("contador");
-    contadorDiv.innerHTML = contador;
+            let contador = 3;
+            const contadorDiv = document.getElementById("contador");
+            contadorDiv.innerHTML = contador;
 
-    audio.play();
+            audio.play();
 
-    const intervalo = setInterval(() => {
-        contador--;
-        contadorDiv.innerHTML = contador;
+            const intervalo = setInterval(() => {
+                contador--;
+                contadorDiv.innerHTML = contador;
 
-        if (contador === 0) {
-            clearInterval(intervalo);
-            contadorDiv.innerHTML = "🎉";
+                if (contador === 0) {
+                    clearInterval(intervalo);
+                    contadorDiv.innerHTML = "🎉";
 
-            const indice = Math.floor(Math.random() * imagensRestantes.length);
-            const imagemEscolhida = imagensRestantes.splice(indice, 1)[0];
+                    const indice = Math.floor(Math.random() * imagensRestantes.length);
+                    const imagemEscolhida = imagensRestantes.splice(indice, 1)[0];
 
-            document.getElementById("imageDisplay").innerHTML =
-                "<img src='" + imagemEscolhida + "'>";
+                    document.getElementById("imageDisplay").innerHTML =
+                        "<img src='" + imagemEscolhida + "'>";
 
-            document.getElementById("escrita").style.display = "block";
+                    document.getElementById("escrita").style.display = "block";
+                }
+            }, 1000);
         }
-    }, 1000);
-}
 
-function resetar() {
-    imagensRestantes = [...imagens];
-    document.getElementById("imageDisplay").innerHTML = "";
-    document.getElementById("contador").innerHTML = "";
-    document.getElementById("escrita").style.display = "none";
-}
-</script>
+        function resetar() {
+            imagensRestantes = [...imagens];
+            document.getElementById("imageDisplay").innerHTML = "";
+            document.getElementById("contador").innerHTML = "";
+            document.getElementById("escrita").style.display = "none";
+        }
+    </script>
 
 </body>
+
 </html>
